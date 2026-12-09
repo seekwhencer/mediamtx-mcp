@@ -1,0 +1,146 @@
+/* SettingsPage: form grid, fields, env lock, footer. */
+
+.settings {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-3) var(--space-5);
+}
+
+.settings__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.settings__field--full {
+    grid-column: 1 / -1;
+}
+
+.settings__field--check {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.settings__label {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.settings__check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings__check input {
+    accent-color: var(--color-primary);
+}
+
+.settings__field input[type="text"],
+.settings__field input[type="number"],
+.settings__field textarea {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    font-size: var(--fs-sm);
+    width: 100%;
+}
+
+.settings__field input:disabled,
+.settings__field textarea:disabled {
+    background: var(--color-surface-alt);
+    color: var(--color-muted);
+    cursor: not-allowed;
+}
+
+.settings__field--locked .settings__label {
+    color: var(--color-text-secondary);
+}
+
+.settings__lock {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-validation);
+    cursor: help;
+}
+
+.settings__hint {
+    color: var(--color-muted);
+    font-size: var(--fs-xs);
+    max-width: 60ch;
+}
+
+/* JSON override fields: monospaced, compact; inline validation error. */
+.settings__json {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+}
+
+.settings__error {
+    color: var(--color-error);
+    font-size: var(--fs-xs);
+}
+
+.settings__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--space-3);
+}
+
+/* Tab bar: one tab per settings group (server, mediamtx, mcp). */
+.settings__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--space-4);
+}
+
+.settings__tab {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    margin-bottom: -1px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.settings__tab:hover {
+    color: var(--color-text);
+}
+
+.settings__tab--active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* Narrow screens: keep the tab strip on one line and scroll horizontally. */
+@media (max-width: 640px) {
+    .settings__tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+}

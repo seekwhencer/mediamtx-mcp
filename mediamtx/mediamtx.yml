@@ -1,0 +1,81 @@
+# MediaMTX configuration for mediamtx-mcp.
+# Adapted from mediamtx-ui/mediamtx/mediamtx.yml — for the container only
+# (mount: ./mediamtx/mediamtx.yml → /mediamtx.yml:ro). No real hostnames/secrets.
+
+logLevel: info
+logDestinations:
+  - stdout
+  - file
+logFile: /data/mediamtx/mediamtx.log
+
+# REST API + Prometheus metrics: only reachable via the internal Docker network
+# (port 9997 is not mapped); auth-restricted access from localhost/Docker subnet only.
+api: true
+apiAddress: :9997
+metrics: true
+metricsAddress: :9998
+pprof: false
+
+# Playback API reachable from the host (CORS open, auth via internalUsers).
+playback: true
+playbackAddress: :9996
+playbackAllowOrigins:
+  - "*"
+
+# Streaming protocols: RTSP/RTMP/HLS on, WebRTC/SRT/MoQ off.
+rtsp: true
+rtspAddress: :8554
+rtspEncryption: "no"
+rtmp: true
+rtmpAddress: :1935
+rtmpEncryption: "no"
+hls: true
+hlsAddress: :8888
+hlsEncryption: false
+hlsAllowOrigins:
+  - "*"
+hlsVariant: fmp4
+webrtc: false
+srt: false
+moq: false
+
+# Auth: publish/read/playback for everyone; api/metrics/pprof only localhost +
+# Docker subnets (no password — the API is not mapped externally).
+# 172.16.0.0/12 covers the Docker default address pools 172.17–172.31
+# (the actually assigned network subnet is not deterministic).
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass: ""
+    permissions:
+      - action: publish
+        path: ""
+      - action: read
+        path: ""
+      - action: playback
+        path: ""
+  - user: any
+    pass: ""
+    ips:
+      - 127.0.0.1/32
+      - ::1/128
+      - 172.16.0.0/12
+    permissions:
+      - action: api
+        path: ""
+      - action: metrics
+        path: ""
+      - action: pprof
+        path: ""
+
+# Recording defaults (activation per path via API/MCP; data lands in /data).
+pathDefaults:
+  source: publisher
+  record: false
+  recordPath: /data/recordings/%path/%Y-%m-%d_%H-%M-%S-%f_%z
+  recordFormat: fmp4
+  recordDeleteAfter: 1d
+
+paths:
+  all_others:
+    source: publisher

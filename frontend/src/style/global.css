@@ -1,0 +1,105 @@
+/* Global base: box model, page background, page header, banner. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image: radial-gradient(120vh circle at center bottom, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent),
+        radial-gradient(60vh circle at center top, color-mix(in srgb, var(--color-secondary) 6%, transparent), transparent);
+    min-height: 100vh;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* Page header (title + hint) — used by all pages. */
+.page__head {
+    margin-bottom: var(--space-5);
+}
+
+.page__title {
+    margin-bottom: var(--space-1);
+}
+
+.page__hint {
+    color: var(--color-text-secondary);
+    font-size: var(--fs-sm);
+    max-width: 70ch;
+}
+
+.page__state {
+    color: var(--color-muted);
+    padding: var(--space-6) 0;
+}
+
+/* Banner (info/error/success) — generic for all pages. */
+.banner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-sm);
+}
+
+.banner > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.banner--warn {
+    border-color: color-mix(in srgb, var(--color-validation) 45%, var(--color-border));
+    background: var(--color-validation-subtle);
+}
+
+.banner--error {
+    border-color: color-mix(in srgb, var(--color-error) 45%, var(--color-border));
+    background: var(--color-error-subtle);
+}
+
+.banner--success {
+    border-color: color-mix(in srgb, var(--color-success) 45%, var(--color-border));
+    background: var(--color-success-subtle);
+    flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,10 @@
+.vscode
+.kilo
+node_modules
+.env
+server/config.json
+dist
+data/*
+!data/.gitkeep
+*.log
+AGENTS.md

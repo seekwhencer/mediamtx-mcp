@@ -1,0 +1,131 @@
+/* Dashboard: status card grid and label/value rows. */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+}
+
+.dashboard .card {
+    margin-bottom: 0;
+}
+
+/* Full-width card: takes the entire grid row (session list). */
+
+.dashboard__card--full {
+    grid-column: 1 / -1;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.stat:last-of-type {
+    border-bottom: none;
+}
+
+.stat__label {
+    color: var(--color-text-secondary);
+}
+
+.stat__value {
+    font-weight: 600;
+    text-align: right;
+}
+
+.dashboard__actions {
+    padding-top: var(--space-2);
+}
+
+.dashboard__link {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+/* MCP sessions: list of connected MCP clients in the full-width card;
+   entries spread as columns across the full row. */
+
+.mcp-sessions {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-2);
+}
+
+.mcp-sessions__empty {
+    margin: var(--space-2) 0 0;
+    padding: var(--space-3);
+    text-align: center;
+    font-size: var(--fs-sm);
+    color: var(--color-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.mcp-session {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-alt);
+}
+
+.mcp-session__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 20%, transparent);
+    flex: none;
+}
+
+.mcp-session__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+    flex: 1;
+}
+
+.mcp-session__name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    font-weight: 600;
+}
+
+.mcp-session__version {
+    font-style: normal;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-secondary);
+    background: var(--color-secondary-subtle);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.mcp-session__sub {
+    font-size: var(--fs-xs);
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mcp-session__since {
+    font-size: var(--fs-xs);
+    color: var(--color-muted);
+    white-space: nowrap;
+    flex: none;
+}

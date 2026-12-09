@@ -1,0 +1,28 @@
+/* NotFoundPage: centered 404 view. */
+
+.notfound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    text-align: center;
+    padding: var(--space-12) var(--space-4);
+    min-height: 50vh;
+}
+
+.notfound__code {
+    font-family: var(--font-mono);
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1;
+}
+
+.notfound__text {
+    color: var(--color-text-secondary);
+}
+
+.notfound .btn {
+    margin-top: var(--space-2);
+}

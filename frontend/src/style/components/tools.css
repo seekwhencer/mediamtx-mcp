@@ -1,0 +1,66 @@
+/* ToolsPage: tool/prompt list with expandable schema. */
+
+.tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.tool-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tool {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tool:last-child {
+    border-bottom: none;
+}
+
+.tool__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.tool__name {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.tool__desc {
+    color: var(--color-text-secondary);
+    margin-top: var(--space-1);
+}
+
+.tool__schema {
+    margin-top: var(--space-2);
+}
+
+.tool__schema > summary {
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    font-size: var(--fs-xs);
+    user-select: none;
+}
+
+.tool__schema > summary:hover {
+    color: var(--color-text);
+}
+
+.tool__schema pre {
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    max-height: 320px;
+    overflow: auto;
+}

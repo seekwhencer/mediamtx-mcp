@@ -1,0 +1,23 @@
+{
+  "name": "mediamtx-mcp-server",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch --watch-path=./index.js --watch-path=./src index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "axios": "^1.20.0",
+    "express": "^5.3.0",
+    "ws": "^8.23.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

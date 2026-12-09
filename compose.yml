@@ -1,0 +1,44 @@
+services:
+  mediamtx-mcp:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: mediamtx-mcp
+    image: mediamtx-mcp
+    restart: unless-stopped
+    working_dir: /app/server
+    ports:
+      - ${SERVER_PORT:-3000}:${SERVER_PORT:-3000}
+    networks:
+      - mediamtx
+    # ./:/app keeps the runtime files (mediamtx/mediamtx.yml, data/) writable
+    # on the host; anonymous node_modules volumes shadow the host directories
+    # with the dependencies installed in the image.
+    volumes:
+      - ./:/app
+      - /app/server/node_modules
+      - /app/frontend/node_modules
+    environment:
+      - NODE_ENV=production
+      - SERVER_PORT=${SERVER_PORT:-3000}
+      - VERBOSE=${VERBOSE:-false}
+      - MEDIAMTX_BASE_URL=${MEDIAMTX_BASE_URL:-http://mediamtx:9997}
+      - MEDIAMTX_METRICS_URL=${MEDIAMTX_METRICS_URL:-http://mediamtx:9998}
+      - MEDIAMTX_PLAYBACK_URL=${MEDIAMTX_PLAYBACK_URL:-http://localhost:9996}
+      - MEDIAMTX_AUTH_TOKEN=${MEDIAMTX_AUTH_TOKEN:-}
+      - MEDIAMTX_API_VERSION=${MEDIAMTX_API_VERSION:-v3}
+      - MEDIAMTX_BRIDGE_TIMEOUT=${MEDIAMTX_BRIDGE_TIMEOUT:-10000}
+      # Paths INSIDE the container filesystem (host ./ is mounted via ./:/app).
+      - MEDIAMTX_CONFIG_PATH=${MEDIAMTX_CONFIG_PATH:-/app/mediamtx/mediamtx.yml}
+      - MEDIAMTX_LOG_PATH=${MEDIAMTX_LOG_PATH:-/app/data/mediamtx/mediamtx.log}
+      - MCP_ENABLED=${MCP_ENABLED:-true}
+      - MCP_PATH=${MCP_PATH:-/mcp}
+      - MCP_ALLOWED_HOSTS=${MCP_ALLOWED_HOSTS:-}
+      - MCP_INSTRUCTIONS=${MCP_INSTRUCTIONS:-}
+      - MCP_TOOL_OVERRIDES=${MCP_TOOL_OVERRIDES:-}
+      - MCP_PROMPT_OVERRIDES=${MCP_PROMPT_OVERRIDES:-}
+
+networks:
+  mediamtx:
+    external: false
+    name: "mediamtx"

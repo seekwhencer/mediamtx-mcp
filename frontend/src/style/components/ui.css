@@ -1,0 +1,169 @@
+/* UI building blocks: Card, Badge, Button, Select, icon button, language switcher. */
+
+/* Card */
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-4);
+}
+
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.card__title {
+    font-size: var(--fs-md);
+}
+
+.card__body {
+    font-size: var(--fs-sm);
+}
+
+/* Badge */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.badge--success {
+    background: var(--color-success-subtle);
+    color: var(--color-success);
+    border-color: color-mix(in srgb, var(--color-success) 35%, transparent);
+}
+
+.badge--warn {
+    background: var(--color-validation-subtle);
+    color: var(--color-validation);
+    border-color: color-mix(in srgb, var(--color-validation) 35%, transparent);
+}
+
+.badge--error {
+    background: var(--color-error-subtle);
+    color: var(--color-error);
+    border-color: color-mix(in srgb, var(--color-error) 35%, transparent);
+}
+
+.badge--info {
+    background: var(--color-primary-subtle);
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
+.badge--muted {
+    background: var(--color-surface-alt);
+    color: var(--color-muted);
+    border-color: var(--color-border);
+}
+
+/* Button */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--color-surface-alt);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn--ghost {
+    background: transparent;
+    border-color: transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+    background: var(--color-surface-alt);
+}
+
+/* Icon button (theme toggle) */
+.iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.iconbtn:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+}
+
+/* Select */
+.select {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+.select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible,
+.iconbtn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+/* Language switcher */
+.langswitch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text-secondary);
+}
+
+.langswitch__select {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-weight: 600;
+    color: var(--color-text);
+}

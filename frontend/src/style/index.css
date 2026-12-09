@@ -1,0 +1,14 @@
+@import './variables.css';
+@import './fonts.css';
+@import './typo.css';
+@import './global.css';
+@import './components/layout.css';
+@import './components/ui.css';
+@import './components/dashboard.css';
+@import './components/tools.css';
+@import './components/settings.css';
+@import './components/logs.css';
+@import './components/logviewer.css';
+@import './components/requests.css';
+@import './components/about.css';
+@import './components/notfound.css';

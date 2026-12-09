@@ -1,0 +1,29 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:${MEDIAMTX_VERSION:-latest}
+    container_name: mediamtx
+    restart: always
+    # Host ports are overridable via env; mediamtx listens internally on the
+    # ports configured in mediamtx/mediamtx.yml.
+    #ports:
+    #  - "${HLS_PORT:-8888}:8888"
+    #  - "${RTSP_PORT:-8554}:8554"
+    #  - "${RTMP_PORT:-1935}:1935"
+    #  - "${WEBRTC_PORT:-8889}:8889"
+    #  - "${WEBRTC_UDP_PORT:-8189}:8189/udp"
+    #  - "${METRICS_PORT:-9998}:9998"
+    #  - "${PLAYBACK_PORT:-9996}:9996"
+    # API :9997 is NOT mapped — only reachable via the internal network.
+    volumes:
+      # The log directory ./data/mediamtx is created recursively by the app
+      # container on start (mkdirSync in server/index.js); mediamtx itself
+      # does not create parent directories.
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro
+      - ./data:/data
+    networks:
+      - mediamtx
+
+networks:
+  mediamtx:
+    external: false
+    name: "mediamtx"

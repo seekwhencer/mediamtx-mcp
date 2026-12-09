@@ -1,0 +1,49 @@
+/* Typography: headings, text, mono blocks. */
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: var(--fs-xl);
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: var(--fs-lg);
+}
+
+h3 {
+    font-size: var(--fs-md);
+}
+
+p {
+    margin: 0;
+}
+
+code,
+pre {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+}
+
+pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}

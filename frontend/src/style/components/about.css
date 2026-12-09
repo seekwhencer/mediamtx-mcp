@@ -1,0 +1,35 @@
+/* AboutPage: definition list (version, MCP endpoint, plans). */
+
+.about__list {
+    margin: 0;
+}
+
+.about__row {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.about__row:last-child {
+    border-bottom: none;
+}
+
+.about__row dt {
+    width: 180px;
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.about__row dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.about__hint {
+    color: var(--color-muted);
+    font-size: var(--fs-xs);
+}
